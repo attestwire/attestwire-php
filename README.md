@@ -1,16 +1,18 @@
 # attestwire/attestwire-php
 
-Create and check EN 16931 e-invoices — XRechnung, Factur-X/ZUGFeRD, Peppol
-BIS 3 — from PHP, with the hosted Attestwire API. Describe the invoice as an
-array and get the XML or a ready-to-send Factur-X / ZUGFeRD PDF; hand over an
-invoice you received and get every problem in it, with the fix. PHP 8.1+,
-requiring only `ext-json` and `ext-curl`.
+**Find invoice errors before your customer has to ask for a correction.** Check an existing invoice or create XML from a PHP array. Use the suggested fixes to correct your source data and check again. You can generate XRechnung and Peppol XML or preview a Factur-X PDF.
+
+Use PHP 8.1+ with `ext-json` and `ext-curl`. Generation and validation send invoice data to Attestwire. Only send data you may share. If the invoice must stay on your device, [check it in your browser](https://attestwire.com/playground#own) instead.
+
+[Get a free API key](https://attestwire.com/pricing?via=php#keyform) and set `ATTESTWIRE_API_KEY` on your server. The free plan includes 100 documents per month. Each completed hosted check counts, even if the invoice fails. A successful export uses one document. Free Factur-X and ZUGFeRD PDFs carry a preview watermark.
 
 ```bash
 composer require attestwire/attestwire-php
 ```
 
 ## Create an e-invoice
+
+Run this example with Composer’s autoloader and your server key. For fictional data only, you can use `new Client('demo')` without signing up.
 
 ```php
 use Attestwire\Client;
